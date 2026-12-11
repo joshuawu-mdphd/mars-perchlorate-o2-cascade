@@ -6,8 +6,10 @@ authors:
     given-names: "Joshua"
     email: "joshua_wu@brown.edu"
     affiliation: "Brown University"
-version: "2.0.0"
-date-released: "2026-12-10"
+version: "1.0.0"
+doi: "10.5281/zenodo.25085499"
+repository-code: "https://github.com/joshuawu-mdphd/mars-perchlorate-o2-cascade"
+date-released: "2026-12-11"
 license: "MIT"
 keywords:
   - Mars ISRU

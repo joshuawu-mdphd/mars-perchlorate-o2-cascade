@@ -2,6 +2,7 @@
 
 **Coupled Thermodynamics, Equivalent System Mass Crossover Regimes, and Dual-Use Agricultural Remediation**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25085499.svg)](https://doi.org/10.5281/zenodo.25085499)
 [![License: MIT](https://img.shields.io/badge/Code_License-MIT-blue.svg)](LICENSE)
 [![Data License: CC BY 4.0](https://img.shields.io/badge/Data_%26_Figures-CC_BY_4.0-green.svg)](LICENSE)
 

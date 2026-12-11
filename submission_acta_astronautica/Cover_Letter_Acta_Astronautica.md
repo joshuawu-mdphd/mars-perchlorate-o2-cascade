@@ -20,7 +20,7 @@ In this work, we provide four contributions tailored directly to *Acta Astronaut
 
 ### Declarations & Publishing Track
 - This manuscript is original, has not been published previously, and is not under consideration elsewhere (a preprint is planned for EarthArXiv in compliance with Elsevier's preprint sharing policy).
-- All simulation scripts, verification code, and datasets are openly archived for full reproducibility.
+- All simulation scripts, verification code, and datasets are openly archived on GitHub (https://github.com/joshuawu-mdphd/mars-perchlorate-o2-cascade) with a permanent Zenodo DOI (https://doi.org/10.5281/zenodo.25085499) for full reproducibility.
 - The author elects the **traditional Subscription publishing route (\$0 APC)** and **online-only color figures (\$0 print color charges)**.
 - The author has no competing financial interests to declare, and a standardized Declaration of Generative AI and AI-Assisted Technologies is included immediately prior to the References in accordance with Elsevier guidelines.
 
