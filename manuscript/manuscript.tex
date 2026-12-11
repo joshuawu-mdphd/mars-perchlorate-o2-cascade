@@ -1,0 +1,278 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{lineno}
+
+\journal{Acta Astronautica}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{The Cryo-Concentrated Perchlorate-to-Oxygen Cascade on Mars: Coupled Thermodynamics, Equivalent System Mass Crossover Regimes, and Dual-Use Agricultural Remediation}
+
+\author[inst1]{Joshua Wu\corref{cor1}}
+\ead{joshua_wu@brown.edu}
+\cortext[cor1]{Corresponding author.}
+
+\affiliation[inst1]{organization={Brown University},
+            city={Providence},
+            state={RI},
+            postcode={02912},
+            country={United States}}
+
+\begin{abstract}
+Sustained, suit-free human habitation on Mars requires mass-producing breathable oxygen ($\mathrm{O_2}$) at low Equivalent System Mass (ESM) without relying exclusively on geographically restricted mid-latitude subsurface ice or power-intensive atmospheric $\mathrm{CO_2}$ solid-oxide electrolysis (MOXIE). Globally distributed Martian regolith perchlorates ($\mathrm{ClO_4^-}$, 0.4--1.05~wt\% across polar and equatorial sites) represent a chemically pre-paid oxygen reservoir whose decomposition ($\mathrm{ClO_4^-} \rightarrow \mathrm{Cl^-} + 2\mathrm{O_2}$) is thermodynamically spontaneous ($\Delta G^\circ = -123.1\text{ kJ/mol} = -1.92\;\mathrm{MJ/kg\;O_2}$) and exothermic in anhydrous salt form ($\Delta H^\circ = -0.50\;\mathrm{MJ/kg\;O_2}$), contrasting sharply with the endothermic floors of water splitting ($+17.87\;\mathrm{MJ/kg\;O_2}$) and $\mathrm{CO_2}$ electrolysis ($+17.69\;\mathrm{MJ/kg\;O_2}$). Yet prior conceptual proposals lacked a process-level and NASA BVAD ESM evaluation. Here we demonstrate quantitatively that naive direct regolith roasting (P1) fails due to a ``thermal dilution trap''---requiring $50.9\;\mathrm{MJ_e/kg\;O_2}$, co-evolving $102\;\mathrm{g\;Cl_2/HCl\;per\;kg\;O_2}$, and inflating 100-crew, 5-year ESM to $38.0\text{ metric tons}$ ($2.9\times$ worse than optimized MOXIE). To break this barrier, we introduce a Mars-native \emph{Cryo-Concentrated Perchlorate-to-Oxygen Cascade} combining closed-loop counter-current regolith washing ($L/S = 0.40\text{ kg/kg}$ at $276\text{ K}$) with \emph{Three-Phase Fractional Eutectic Freeze Concentration (EFC)} exploiting Mars's ambient $200\text{--}220\text{ K}$ sky sink and the deep eutectic of Martian 3:2 $\mathrm{Ca(ClO_4)_2}$:$\mathrm{Mg(ClO_4)_2}$ brines ($T_e \approx 199\text{--}206\text{ K}$; calibrated liquidus $R^2 = 0.99992$, $\mathrm{RMSE} = 0.22\text{ K}$). Exact Gauss--Legendre integration shows EFC freezes out $97.4\%$ of wash water as floating pure ice at $\bar{T}_f = 270.6\text{ K}$ ($\mathrm{COP_{eff}} = 6.17$), while co-leached Martian sulfates ($1.3\;\mathrm{wt\%\;SO_4^{2-}}$) precipitate as dense meridianiite ($\mathrm{MgSO_4 \cdot 11H_2O}$, $9.64\;\mathrm{kg/kg\;O_2}$) near $269\text{ K}$ for greenhouse fertilizer, cutting brine concentration energy $43\times$ vs.\ evaporation. Feeding the purified brine to Ca-stabilized exothermic thermolysis (P2) or an ambient, self-regenerating whole-cell bio-electrochemical perchlorate reductase / chlorite dismutase reactor (P3a/P3b; $E^\circ_{\mathrm{cell}} = -0.066\text{ V}$, zero $\mathrm{Cl_2/HCl}$) lowers electrical demand to $7.3\text{--}17.7\;\mathrm{MJ_e/kg\;O_2}$ ($2.0\text{--}4.9\text{ kWh/kg}$). Under NASA Fission Surface Power ($P_{\mathrm{eq}} = 175\;\mathrm{kg/kW_e}$), optimized MOXIE retains the lowest ESM for early 4--12 crew sorties, but standalone P2 beats Ice+PEM at $N^* = 8.5$ crew and optimized MOXIE at $N^* = 15.9$ crew ($N^* = 36.8$ crew for zero-chlorine P3b), cutting 100-crew ESM by $29.7\%$ standalone ($9.11\text{ t}$ vs.\ $12.96\text{ t}$) and $59.6\%$ ($5.23\text{ t}$) under dual-use agricultural remediation ($92.9\%$ and $100.0\%$ win rates across 10,000 Monte Carlo trials). Finally, we derive a ``Soil-to-Sky'' law proving that detoxifying a $0.30\text{ m}$ crop bed at $0.6\;\mathrm{wt\%\;ClO_4^-}$ automatically releases enough $\mathrm{O_2}$ to pressurize a $5.91\text{ m}$ tall breathable 0.21-atm $\mathrm{O_2}$ greenhouse overhead ($82.5\;\mathrm{kg\;O_2}$ per $50\text{ m}^2$ farm), while cutting full 0.60-bar ($\mathrm{O_2 + N_2/Ar}$) dome pressurization energy by $43\text{--}52\%$.
+\end{abstract}
+
+\begin{keyword}
+Mars ISRU \sep Perchlorate \sep Eutectic Freeze Concentration \sep Oxygen Production \sep Equivalent System Mass \sep Chlorite Dismutase \sep Martian Agriculture
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+Transitioning humanity from short-duration planetary sorties to permanent, suit-free settlements on Mars hinges on closing the mass and energy wall of breathable oxygen ($\mathrm{O_2}$) production. At planetary terraforming scales, establishing a global 0.21-bar $\mathrm{O_2}$ partial pressure on Mars ($g = 3.72\text{ m/s}^2$, surface area $1.44 \times 10^{14}\text{ m}^2$) requires $8.15 \times 10^{17}\text{ kg}$ of $\mathrm{O_2}$---exceeding the entire accessible Martian $\mathrm{CO_2}$ inventory \cite{Jakosky2018} and demanding $\ge 1.2 \times 10^{25}\text{ J}$ of bond-breaking energy. Consequently, near- to medium-term suit-free habitation relies on \emph{paraterraforming}: pressurized habitats, lava tubes, and translucent silica-aerogel or tensioned agricultural domes \cite{Wordsworth2019} requiring $10^6\text{--}10^{10}\times$ less $\mathrm{O_2}$ than planetary terraforming while still demanding tens to hundreds of metric tons of $\mathrm{O_2}$ for initial pressurization, airlock/leakage make-up, life support, and Mars Ascent Vehicle (MAV) propellant.
+
+Current Martian $\mathrm{O_2}$ In-Situ Resource Utilization (ISRU) architectures bifurcate into two paradigms \cite{Starr2020}:
+\begin{enumerate}
+    \item \textbf{Atmospheric $\mathrm{CO_2}$ Solid-Oxide Electrolysis (MOXIE / SOXE):} Flight-demonstrated aboard NASA's \emph{Perseverance} rover \cite{Hecht2021,Hoffman2022}, MOXIE splits ubiquitous 6~mbar atmospheric $\mathrm{CO_2}$ via $\mathrm{CO_2 \rightarrow CO + \tfrac{1}{2}O_2}$ at $\sim 800\,^\circ\text{C}$. While its zero-mining hardware architecture is ideal for early robotic and small-crew missions, mechanical compression of rarefied Martian air, thermal losses, and the $+17.69\;\mathrm{MJ/kg\;O_2}$ endothermic reaction floor impose continuous electrical loads of $12.5\text{--}28\text{ kWh/kg}$ ($45\text{--}101\;\mathrm{MJ_e/kg}$) at operational scale \cite{Hoffman2022}. Under NASA surface power mass penalties ($P_{\mathrm{eq}} = 175\text{--}350\;\mathrm{kg/kW_e}$), electrical power infrastructure dominates Equivalent System Mass (ESM) as settlements grow.
+    \item \textbf{Subsurface Water-Ice Mining and PEM Electrolysis:} Mining shallow water ice and splitting $\mathrm{H_2O \rightarrow H_2 + \tfrac{1}{2}O_2}$ lowers electrolysis energy to $\sim 20\text{--}28\;\mathrm{MJ_e/kg\;O_2}$ \cite{Kleinhenz2017}, but remains constrained by the $+17.87\;\mathrm{MJ/kg\;O_2}$ enthalpy floor and is geographically restricted to mid-to-high latitudes ($>30^\circ\text{--}40^\circ$) where buried bulk ice lies within 1--3~m of the surface, excluding warm, high-insolation equatorial basins such as Gale Crater, Jezero Crater, and Valles Marineris.
+\end{enumerate}
+
+A third, globally ubiquitous Martian oxygen reservoir has been overlooked in quantitative ESM trade studies: \textbf{oxychlorine perchlorate salts ($\mathrm{ClO_4^-}$)}. Confirmed by the Phoenix Wet Chemistry Laboratory (WCL) at $0.4\text{--}0.6\text{ wt\%}$ in northern arctic regolith \cite{Hecht2009} as a $\sim 3{:}2$ mixture of $\mathrm{Ca(ClO_4)_2}$ and $\mathrm{Mg(ClO_4)_2}$ \cite{Kounaves2014} alongside $1.3 \pm 0.5\text{ wt\%}$ soluble sulfate ($\mathrm{SO_4^{2-}}$) \cite{Kounaves2010}, oxychlorines were subsequently detected by Curiosity's Sample Analysis at Mars (SAM) instrument across equatorial Gale Crater at $0.5\text{--}1.05\text{ wt\%}$ \cite{Glavin2013,Sutter2017} and mapped globally via orbital chlorine correlations \cite{Clark2016}. Because native Martian perchlorate levels ($5{,}000\text{--}10{,}000\text{ mg/kg}$) inhibit human thyroid iodide uptake (EPA oral Reference Dose $7 \times 10^{-4}\text{ mg/kg-day}$) and prevent seed germination \cite{Wamelink2014,Oze2021}, perchlorate is predominantly viewed as an environmental liability.
+
+Davila et al.\ \cite{Davila2013} conceptually proposed harnessing Martian perchlorate simultaneously for soil remediation and $\mathrm{O_2}$ production via thermal decomposition or microbial reduction \cite{Coates2004,Youngblut2016}. However, four scientific and engineering barriers prevented adoption: (i) the \textbf{thermal dilution trap} of roasting 99\% inert basaltic soil and co-evolving corrosive $\mathrm{Cl_2/HCl}$ \cite{Sutter2017,Hogancamp2018}; (ii) the \textbf{$238\;\mathrm{MJ_{th}/kg\;O_2}$ aqueous evaporation penalty} of drying dilute soil-wash brines; (iii) co-dissolved Martian sulfates ($\mathrm{MgSO_4}$) and enzyme turnover-inactivation limits \cite{Streit2008}; and (iv) the absence of an apples-to-apples NASA BVAD ESM crossover study against MOXIE and Ice+PEM.
+
+Here we close all four gaps by introducing the \textbf{Mars-Native Cryo-Concentrated Perchlorate-to-Oxygen Cascade}, coupling cold counter-current regolith washing with \emph{Three-Phase Fractional Eutectic Freeze Concentration (EFC)} driven by Mars's $200\text{ K}$ cold sky sink and the deep eutectic of Martian $\mathrm{Ca/Mg(ClO_4)_2}$ brines \cite{Pestova2005,Toner2014}. We evaluate both Ca-stabilized exothermic thermolysis (P2) and zero-chlorine ambient bio-electrochemical cascades utilizing perchlorate reductase / bioinspired molybdenum catalysts \cite{Ren2021} and chlorite dismutase (P3a, P3b)---distinct from Martian brine water-electrolyzers \cite{Gayen2020} that split $\mathrm{H_2O}$ in a perchlorate electrolyte without reducing the $\mathrm{ClO_4^-}$ anion itself.
+
+\section{Thermodynamic Foundations \& System Architectures}
+
+\subsection{First-Principles Reaction Thermochemistry}
+Standard-state ($298.15\text{ K}$, 1~bar) thermochemical properties were compiled from NIST-JANAF \cite{Chase1998}, NBS \cite{Wagman1982}, and evaluated aqueous chlorine oxo-anion compilations (Table~\ref{tab:thermo}). Unlike $\mathrm{H_2O}$ and $\mathrm{CO_2}$, perchlorate salts are metastable high-energy oxidizers trapped solely by the kinetic activation barrier of the tetrahedral $\mathrm{Cl(VII)\text{--}O}$ bond:
+\begin{align}
+    \mathrm{Ca(ClO_4)_2(s)} &\longrightarrow \mathrm{CaCl_2(s) + 4\,O_2(g)}, \quad \Delta H^\circ = -59.0\;\mathrm{kJ/mol} \;(-0.461\;\mathrm{MJ/kg\;O_2}) \label{eq:ca_decomp} \\
+    \mathrm{Mg(ClO_4)_2(s)} &\longrightarrow \mathrm{MgCl_2(s) + 4\,O_2(g)}, \quad \Delta H^\circ = -72.7\;\mathrm{kJ/mol} \;(-0.568\;\mathrm{MJ/kg\;O_2}) \label{eq:mg_decomp} \\
+    \mathrm{ClO_4^-(aq)} &\longrightarrow \mathrm{Cl^-(aq) + 2\,O_2(g)}, \quad \Delta G^\circ = -123.14\;\mathrm{kJ/mol} \;(-1.924\;\mathrm{MJ/kg\;O_2}). \label{eq:aq_decomp}
+\end{align}
+For Mars's 3:2 $\mathrm{Ca(ClO_4)_2}$:$\mathrm{Mg(ClO_4)_2}$ parent mixture \cite{Kounaves2014}, weighted anhydrous thermolysis is exothermic at $\Delta H^\circ_{\mathrm{mix}} = -0.504\;\mathrm{MJ/kg\;O_2}$. In bulk hydrated regolith containing $\mathrm{Fe_2O_3}$, however, $\mathrm{Mg(ClO_4)_2}$ partially hydrolyzes toward $\mathrm{MgO + Cl_2 + 3.5\,O_2}$ ($\Delta H^\circ = -32.7\text{ kJ/mol}$), losing $12.5\%$ of $\mathrm{O_2}$ stoichiometry on that fraction and releasing corrosive $\mathrm{Cl_2/HCl}$ \cite{Sutter2017,Hogancamp2018}. In P2, pre-drying aqueous cation exchange / lime precipitation converts $\mathrm{Mg(ClO_4)_2}$ to $\mathrm{Ca(ClO_4)_2}$, suppressing $\mathrm{Cl_2}$ evolution from $102\;\mathrm{g/kg\;O_2}$ (P1) down to $6.7\;\mathrm{g/kg\;O_2}$ ($<3\%$).
+
+\begin{table}[htbp]
+\centering
+\caption{Standard-state ($298.15\text{ K}$) thermodynamic comparison of Martian $\mathrm{O_2}$ pathways per kg $\mathrm{O_2}$ liberated.}
+\label{tab:thermo}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Reaction Pathway} & $\Delta H^\circ$ ($\mathrm{MJ/kg\;O_2}$) & $\Delta G^\circ$ ($\mathrm{MJ/kg\;O_2}$) & \textbf{Reversible $E^\circ_{\mathrm{cell}}$ (V)} \\
+\midrule
+$\mathrm{H_2O(l) \rightarrow H_2 + \tfrac{1}{2}O_2}$ (PEM Water Splitting) & $+17.87$ & $+14.82$ & $-1.229$ \\
+$\mathrm{CO_2(g) \rightarrow CO + \tfrac{1}{2}O_2}$ (MOXIE SOXE) & $+17.69$ & $+16.08$ & $-1.333$ \\
+$\mathrm{CO_2(g) \rightarrow C(s) + O_2}$ (Solid-Carbon Limit) & $+12.30$ & $+12.32$ & $-1.022$ \\
+$\mathrm{Ca(ClO_4)_2(s) \rightarrow CaCl_2(s) + 4\,O_2}$ (Exothermic) & $-0.46$ & $-2.25$ & --- \\
+$\mathrm{Mg(ClO_4)_2(s) \rightarrow MgCl_2(s) + 4\,O_2}$ (Exothermic) & $-0.57$ & $-2.38$ & --- \\
+$\mathrm{ClO_4^-(aq) \rightarrow Cl^-(aq) + 2\,O_2}$ (Bio-EC + Cld) & $-0.41$ & $-1.92$ & $-0.066^{\dagger}$ \\
+\bottomrule
+\multicolumn{4}{l}{\footnotesize $^{\dagger}$Two-step Bio-EC cell ($\mathrm{ClO_4^- \rightarrow ClO_2^- + O_2}$ at $4\text{e}^-$) + spontaneous Cld ($\Delta G^\circ = -148.4\text{ kJ/mol}$).}
+\end{tabular}
+\end{table}
+
+\subsection{Bio-Electrochemical Stoichiometry, Kinetics, and Cld Turnover Limits}
+In microbial perchlorate reduction \cite{Coates2004,Youngblut2016}, perchlorate reductase (PcrAB)---or a bioinspired molybdenum oxo-transfer catalyst \cite{Ren2021}---reduces $\mathrm{ClO_4^-}$ via $\mathrm{ClO_3^-}$ to $\mathrm{ClO_2^-}$ using four electrons, after which heme-dependent chlorite dismutase (Cld) cleaves $\mathrm{ClO_2^-}$ directly into $\mathrm{Cl^- + O_2}$. Coupling this cathode to a water-oxidation anode closes the water loop completely:
+\begin{align}
+    \text{Anode:}\quad & 2\mathrm{H_2O(l)} \longrightarrow \mathrm{O_2(g) + 4H^+(aq) + 4e^-}, \quad E^\circ = +1.229\text{ V vs.\ SHE} \\
+    \text{Cathode (PcrAB/Mo):}\quad & \mathrm{ClO_4^-(aq) + 4H^+ + 4e^-} \longrightarrow \mathrm{ClO_2^-(aq) + 2H_2O(l)}, \quad E^\circ = +1.163\text{ V} \\
+    \text{Cld Dismutation:}\quad & \mathrm{ClO_2^-(aq)} \xrightarrow{\;\mathrm{Cld}\;} \mathrm{Cl^-(aq) + O_2(g)}, \quad \Delta G^\circ = -148.4\text{ kJ/mol}.
+\end{align}
+Across the full literature uncertainty in $\Delta_f G^\circ(\mathrm{ClO_2^-})$ ($-10.25\text{ to }+26.1\text{ kJ/mol}$; baseline $+17.2\text{ kJ/mol}$), reversible $E^\circ_{\mathrm{cell}} \in [-0.089, +0.006]\text{ V}$ (baseline $-0.066\text{ V}$)---a $1.16\text{ V}$ advantage over water electrolysis while yielding \textbf{2~mol $\mathrm{O_2}$ per $4F$ charge} ($2\times$ Faradaic yield). We model both a high-TRL $\mathrm{H_2}$-mediated bioreactor (P3a: PEM at $1.85\text{ V}$ feeding $\mathrm{H_2}$ to PcrAB/Cld, halving PEM electrolysis work to $11.5\;\mathrm{MJ_e/kg\;O_2}$) and a direct bio-electrochemical / Mo-catalyst cell (P3b: $V_{\mathrm{op}} = 0.85\text{ V}$, $\eta_F = 0.92$, $5.75\;\mathrm{MJ_e/kg\;O_2}$ at $295\text{ K}$, zero $\mathrm{Cl_2/HCl}$).
+
+Crucially, first-principles enzyme kinetics constrain bioreactor architecture. \emph{Dechloromonas aromatica} Cld operates at $k_{\mathrm{cat}} = 7{,}500\text{ s}^{-1}$ ($K_m = 215\,\mu\text{M}$, $k_{\mathrm{cat}}/K_m = 3.5 \times 10^7\text{ M}^{-1}\text{s}^{-1}$), orders of magnitude faster than upstream PcrAB ($k_{\mathrm{cat}}/K_m \sim 10^5\text{ M}^{-1}\text{s}^{-1}$), preventing toxic chlorite buildup---yet purified cell-free Cld irreversibly inactivates after $\sim 1.7 \times 10^4$ turnovers per $28\text{ kDa}$ heme subunit \cite{Streit2008}. We calculate that an Earth-resupplied cell-free Cld cartridge would consume $51.5\text{ g protein/kg O_2}$ ($9.03\text{ metric tons}$ over 5 years for 100 crew), proving cell-free cartridges unviable. Consequently, P3a/P3b must utilize \textbf{in-situ self-regenerating immobilized whole-cell or recombinant bioreactors} where active Cld is continuously resynthesized from local $\mathrm{CO_2}$/waste organics. At $5\%$ $V_{\max}$ ($375\text{ s}^{-1}$), a $2.5\text{ kg/h}$ $\mathrm{O_2}$ plant ($1.25\text{ kg/h}$ from Cld) requires only $0.81\text{ g}$ steady-state active Cld, and conservative whole-cell volumetric productivities ($0.5\text{--}1.8\;\mathrm{g\;O_2/(L\cdot h)}$) yield liquid reactor volumes of $0.69\text{--}2.50\text{ m}^3$ (midpoint $1.25\text{ m}^3$), directly validating our BVAD volume allocation.
+
+\subsection{Three-Phase Fractional Eutectic Freeze Concentration (EFC) and Sulfate Management}
+To eliminate both basaltic thermal dilution and the $237.5\;\mathrm{MJ_{th}/kg\;O_2}$ evaporation wall while handling co-leached Martian sulfates, we introduce \textbf{Three-Phase Fractional EFC} (Fig.~\ref{fig:schematic}). Stage~1 washes raw regolith ($270\text{--}278\;\mathrm{kg/kg\;O_2}$ at $0.6\;\mathrm{wt\%\;ClO_4^-}$) in a two-stage counter-current contactor ($L/S = 0.40\text{ kg/kg}$, $276\text{ K}$, $\eta_{\mathrm{leach}} = 0.96$), leaving detoxified arable soil while dissolving perchlorates ($1.7\text{ wt\%}$) and co-leaching $3.96\;\mathrm{kg\;MgSO_4/kg\;O_2}$ ($3.48\text{ wt\%}$, based on Phoenix WCL $1.3\;\mathrm{wt\%\;SO_4^{2-}}$ \cite{Kounaves2010}).
+
+In Stage~2, cooling the brine against Mars's $200\text{ K}$ sky sink stratifies three phases by density and eutectic temperature:
+\begin{itemize}
+    \item \textbf{Floating Pure Ice ($\rho = 0.917\text{ g/cm}^3$):} Pure $\mathrm{H_2O(s)}$ crystallizes along the calibrated 3:2 $\mathrm{Ca/Mg(ClO_4)_2}$ liquidus \cite{Pestova2005,Toner2014}:
+    \begin{equation}
+        T_f(w) = 273.15 - \left(22.0\,w + 115.0\,w^2 + 370.0\,w^3\right)\text{ [K]}, \quad w \in [0, 0.48], \label{eq:liquidus}
+    \end{equation}
+    which fits experimental binary-weighted eutectic data ($0\text{--}47\text{ wt\%}$) with $R^2 = 0.99992$, $\mathrm{RMSE} = 0.22\text{ K}$, and $\max|\text{error}| = 0.41\text{ K}$.
+    \item \textbf{Sinking Meridianiite ($\rho = 1.51\text{ g/cm}^3$):} Near the $\mathrm{MgSO_4\text{--}H_2O}$ eutectic ($269.3\text{ K}$, $17.3\text{ wt\%}$), $>92\%$ of co-leached sulfate precipitates cleanly as $\mathrm{MgSO_4\cdot 11H_2O}$ ($9.64\;\mathrm{kg/kg\;O_2}$, carrying $6.00\text{ kg}$ crystal $\mathrm{H_2O}$), sinking to the crystallizer bottom where it is harvested as agricultural $\mathrm{Mg/S}$ fertilizer and prevented from fouling downstream evaporators or bioreactors.
+    \item \textbf{Middle Purified Perchlorate Brine ($\rho \approx 1.32\text{ g/cm}^3$):} Decanted sulfate-depleted brine concentrates to $40\text{ wt\%}$ ($T_{f,\min} = 222.3\text{ K}$) for P2 or $22\text{ wt\%}$ ($259\text{ K}$) for P3a/P3b.
+\end{itemize}
+Exact 24-point Gauss--Legendre integration of closed-loop vapor-compression heat-pump work ($\Delta T_{\mathrm{pinch}} = 14\text{ K}$, $\eta_{\mathrm{II}} = 0.42$, scraped-surface crystallizer work $e_{\mathrm{aux}} = 6\text{ kJ/kg ice}$):
+\begin{equation}
+    W_{\mathrm{EFC}} = \int_{0}^{m_{\mathrm{ice}}} \left[\frac{L_f}{\eta_{\mathrm{II}}\, T_m / \bigl(T_m - T_f(w(m)) + \Delta T_{\mathrm{pinch}}\bigr)} + e_{\mathrm{aux}}\right] dm, \label{eq:efc_work}
+\end{equation}
+removes $102.5\;\mathrm{kg\;H_2O/kg\;O_2}$ ($97.4\%$ water removal) at $\bar{T}_f = 270.6\text{ K}$ for only $5.54\;\mathrm{MJ_e/kg\;O_2}$ ($\mathrm{COP_{eff}} = 6.17$). Adding MVR drying of the final $2.73\text{ kg}$ residual water ($1.23\;\mathrm{MJ_e/kg}$) and fractional sulfate decantation/recovery ($+0.35\;\mathrm{MJ_e/kg}$ in \texttt{AgDualUse}, $+0.85\;\mathrm{MJ_e/kg}$ in \texttt{Standalone}) cuts brine concentration energy $43\times$ vs.\ naive evaporation (Fig.~\ref{fig:thermo}a). Under NASA Fission Surface Power (FSP), $2.5\;\mathrm{kW_{th}/kW_e}$ of low-grade waste heat melts pure ice at $273\text{ K}$ while a lightweight sky radiator ($45.7\text{ m}^2\text{ per kg/h O_2}$) rejects freezing heat passively. Per $1.0\text{ kg O_2}$, P2 yields $0.82\text{ kg}$ solid $\mathrm{CaCl_2/MgCl_2}$ (usable as Martian road dust-suppressant) and $9.64\text{ kg}$ meridianiite; in \texttt{AgDualUse}, residual $6\text{ wt\%}$ soil moisture and meridianiite crystal water return directly to closed-loop greenhouse transpiration ($<0.5\%$ net water make-up).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig1_cascade_schematic.pdf}
+    \caption{Process flow and thermodynamic architecture contrasting direct bulk regolith roasting (P1, top) against the Mars-native Three-Phase Cryo-Concentrated Perchlorate-to-Oxygen Cascade (P2, P3a, P3b, bottom) on a $1.0\text{ kg O_2}$ basis ($0.6\;\mathrm{wt\%\;ClO_4^-}$, $215\text{ K}$).}
+    \label{fig:schematic}
+\end{figure}
+
+\subsection{NASA BVAD Equivalent System Mass Framework}
+All seven configurations (B1a Conservative MOXIE, $28\text{ kWh/kg}$; B1b Optimized MAV-scale MOXIE, $12.5\text{ kWh/kg}$ \cite{Hoffman2022}; B2 Subsurface Ice+PEM \cite{Kleinhenz2017,Starr2020}; P1 Direct Roasting; P2 EFC-Thermolysis; P3a EFC-$\mathrm{H_2}$-Bio; P3b EFC-Direct Bio-EC) are benchmarked via NASA BVAD ESM \cite{Ewert2022}:
+\begin{equation}
+    \mathrm{ESM} = M_{\mathrm{hw}} + M_{\mathrm{cons}} + P_{\mathrm{tot}}\,P_{\mathrm{eq}} + C_{\mathrm{tot}}\,C_{\mathrm{eq}} + V_{\mathrm{press}}\,V_{\mathrm{eq}}, \label{eq:esm}
+\end{equation}
+with $P_{\mathrm{eq}} = 175\;\mathrm{kg/kW_e}$ (40~kWe FSP) or $350\;\mathrm{kg/kW_e}$ (dust-buffered Solar PV+storage), $C_{\mathrm{eq}} = 100\;\mathrm{kg/kW_{th}}$, $V_{\mathrm{eq}} = 35\text{ kg/m}^3$, metabolic demand $0.835\text{ kg/CM-day} \times 1.15$ leakage margin ($350.7\text{ kg/CM-yr}$), $90\%$ availability, and realistic fixed-mass skid floors ($45\text{ kg}$ MOXIE; $320\text{ kg}$ Ice+PEM; $550\text{--}620\text{ kg}$ standalone regolith skids; $240\text{--}280\text{ kg}$ marginal in \texttt{AgDualUse} where front-end excavation/washing is shared with mandatory $50\text{ m}^2\text{/CM}$ crop beds \cite{Wheeler2017}).
+
+\section{Results}
+
+\subsection{Specific Electrical Energy Breakdown}
+Figure~\ref{fig:thermo}b confirms that direct roasting (P1) demands $50.92\;\mathrm{MJ_e/kg\;O_2}$ ($14.14\text{ kWh/kg}$), exceeding optimized MOXIE ($45.00\;\mathrm{MJ_e/kg}$) because heating $282\text{ kg}$ of basalt overwhelms perchlorate's exothermic reaction. Even with explicit sulfate fractional-EFC separation included, P2 cuts electrical demand to \textbf{$14.39\;\mathrm{MJ_e/kg\;O_2}$ ($4.00\text{ kWh/kg}$)} standalone and \textbf{$7.28\;\mathrm{MJ_e/kg\;O_2}$ ($2.02\text{ kWh/kg}$)} in \texttt{AgDualUse}---operating well below the $17.87\text{ MJ/kg}$ water-splitting floor. Zero-chlorine ambient P3b requires $17.69\;\mathrm{MJ_e/kg}$ standalone ($10.03\;\mathrm{MJ_e/kg}$ \texttt{AgDualUse}), while high-TRL P3a requires $23.93\;\mathrm{MJ_e/kg}$ standalone ($14.79\;\mathrm{MJ_e/kg}$ \texttt{AgDualUse}), still below Ice+PEM ($27.58\;\mathrm{MJ_e/kg}$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig2_thermodynamics_efc.pdf}
+    \caption{(a) Calibrated 3:2 $\mathrm{Ca/Mg(ClO_4)_2}$ liquidus curve with experimental anchor points \cite{Pestova2005,Toner2014} ($R^2 = 0.9999$, $\mathrm{RMSE} = 0.22\text{ K}$, right axis) and total EFC+MVR concentration work (left axis). (b) Specific electrical energy breakdown by unit operation across all seven architectures under FSP ($0.6\;\mathrm{wt\%\;ClO_4^-}$, sulfate-aware model).}
+    \label{fig:thermo}
+\end{figure}
+
+\subsection{Equivalent System Mass Scaling and Crossover Thresholds}
+Table~\ref{tab:scenarios} and Fig.~\ref{fig:esm} demonstrate a sharp scale transition:
+\begin{itemize}
+    \item \textbf{Early Sorties (6 Crew, 2 yr, FSP Standalone):} Optimized MOXIE (B1b) wins decisively at \textbf{$924\text{ kg}$ ESM} vs.\ $1{,}149\text{ kg}$ (Ice+PEM), $1{,}252\text{ kg}$ (P2), $1{,}449\text{ kg}$ (P3b), and $2{,}331\text{ kg}$ (P1), validating NASA's gas-phase strategy for early missions.
+    \item \textbf{Exact Crossover Crew Sizes ($N^*$, $0.6\;\mathrm{wt\%\;ClO_4^-}$, 5 yr):} Under standalone FSP, P2 beats Ice+PEM at \textbf{$N^* = 8.5$ crew} and optimized MOXIE at \textbf{$N^* = 15.9$ crew}; zero-chlorine P3b beats Ice+PEM at $N^* = 26.9$ and MOXIE at \textbf{$N^* = 36.8$ crew}. Under dust-buffered Solar PV ($P_{\mathrm{eq}} = 350\;\mathrm{kg/kW_e}$), crossovers accelerate to \textbf{$N^* = 11.0$ crew (P2)} and \textbf{$27.4$ crew (P3b)}. Under \texttt{AgDualUse}, all three cascades beat both MOXIE and Ice+PEM by \textbf{$N^* = 2.0\text{--}7.0$ crew}.
+    \item \textbf{100-Crew Colony (5 yr, FSP):} Optimized MOXIE requires $12.96\text{ t}$ ($55.6\;\mathrm{kW_e}$), Ice+PEM requires $12.65\text{ t}$, and direct roasting balloons to $37.98\text{ t}$ due to $21.9\text{ t}$ of $\mathrm{CaO}$ chlorine-scrubber consumables (Fig.~\ref{fig:esm}b). Standalone P2 reduces ESM to \textbf{$9.11\text{ t}$ ($-29.7\%$ vs.\ MOXIE, $-27.9\%$ vs.\ Ice+PEM)} at $17.8\;\mathrm{kW_e}$; standalone P3b reaches \textbf{$11.45\text{ t}$ ($-11.7\%$)} with zero chlorine. In \texttt{AgDualUse} mode, P2 plunges to \textbf{$5.23\text{ t}$ ($-59.6\%$ vs.\ MOXIE; $8.99\;\mathrm{kW_e}$)} and P3b drops to \textbf{$7.28\text{ t}$ ($-43.9\%$)} while remediating $21{,}059\text{--}21{,}678\text{ m}^2\text{/yr}$ of arable Martian soil.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Hardened sulfate-aware comparison of specific electrical energy, power, hardware mass, and NASA BVAD ESM across Martian mission scenarios ($0.6\;\mathrm{wt\%\;ClO_4^-}$, $1.3\;\mathrm{wt\%\;SO_4^{2-}}$).}
+\label{tab:scenarios}
+\scriptsize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+\textbf{Scenario} & \textbf{Architecture} & \textbf{$E_{\mathrm{el}}$ (MJ/kg)} & \textbf{$P_{\mathrm{tot}}$ (kW)} & \textbf{$M_{\mathrm{hw}}$ (kg)} & \textbf{ESM (kg)} & \textbf{$\Delta$ vs.\ B1b} \\
+\midrule
+\multirow{4}{*}{Early Sortie (6 CM, 2 yr, FSP, St.)}
+ & \textbf{B1b: MOXIE (Opt.)} & 45.00 & 3.33 & 228 & \textbf{924} & Ref \\
+ & B2: Ice + PEM & 27.58 & 2.04 & 579 & 1,149 & $+24.3\%$ \\
+ & P2: EFC-Thermolysis & 14.39 & 1.07 & 887 & 1,252 & $+35.5\%$ \\
+ & P1: Direct Roasting & 50.92 & 3.77 & 956 & 2,331 & $+152.1\%$ \\
+\midrule
+\multirow{7}{*}{Colony (100 CM, 5 yr, FSP, St.)}
+ & B1a: MOXIE (Cons.) & 100.80 & 124.48 & 1,742 & 26,973 & $+108.1\%$ \\
+ & B1b: MOXIE (Opt.) & 45.00 & 55.57 & 1,515 & 12,964 & Ref \\
+ & B2: Ice + PEM & 27.58 & 34.06 & 2,162 & 12,647 & $-2.4\%$ \\
+ & P1: Direct Roasting & 50.92 & 62.88 & 3,190 & 37,982 & $+193.0\%$ \\
+ & \textbf{P2: EFC-Thermolysis} & \textbf{14.39} & \textbf{17.77} & 3,342 & \textbf{9,113} & $\mathbf{-29.7\%}$ \\
+ & P3a: EFC-$\mathrm{H_2}$-Bio & 23.93 & 29.55 & 4,030 & 12,925 & $-0.3\%$ \\
+ & \textbf{P3b: EFC-Direct Bio-EC} & 17.69 & 21.84 & 3,933 & \textbf{11,449} & $\mathbf{-11.7\%}$ \\
+\midrule
+\multirow{3}{*}{Colony (100 CM, 5 yr, FSP, Ag)}
+ & \textbf{P2: EFC-Thermolysis} & \textbf{7.28} & \textbf{8.99} & 1,600 & \textbf{5,232} & $\mathbf{-59.6\%}$ \\
+ & P3a: EFC-$\mathrm{H_2}$-Bio & 14.79 & 18.27 & 2,593 & 8,685 & $-33.0\%$ \\
+ & \textbf{P3b: EFC-Direct Bio-EC} & 10.03 & 12.38 & 2,213 & \textbf{7,276} & $\mathbf{-43.9\%}$ \\
+\midrule
+\multirow{3}{*}{Colony (100 CM, 5 yr, Solar, Ag)}
+ & B1b: MOXIE (Opt.) & 45.00 & 55.57 & 1,515 & 22,689 & Ref \\
+ & \textbf{P2: EFC-Thermolysis} & \textbf{10.85} & \textbf{13.39} & 1,140 & \textbf{8,002} & $\mathbf{-64.7\%}$ \\
+ & \textbf{P3b: EFC-Direct Bio-EC} & 14.43 & 17.81 & 1,582 & \textbf{10,918} & $\mathbf{-51.9\%}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig3_esm_scaling_breakdown.pdf}
+    \caption{(a) ESM per crewmember vs.\ settlement size ($4\text{--}500$ crew, 5-yr FSP, $0.6\;\mathrm{wt\%\;ClO_4^-}$), marking exact crossovers ($N^* = 15.9$ for standalone P2; $N^* = 36.8$ for zero-chlorine P3b vs.\ optimized MOXIE). (b) 100-crew, 5-year ESM decomposition.}
+    \label{fig:esm}
+\end{figure}
+
+\subsection{2D Dominance Phase Map and the ``Soil-to-Sky'' Greenhouse Law}
+Figure~\ref{fig:phase}a confirms that across Mars's measured geochemical range (Phoenix $0.4\text{--}0.6\text{ wt\%}$, Curiosity Gale Crater $0.5\text{--}1.05\text{ wt\%}$), EFC-Thermolysis (P2) dominates for bases $\ge 16\text{--}25$ crew, providing the sole ice-independent, low-ESM alternative to MOXIE at equatorial latitudes. Coupling perchlorate stoichiometry to crop-bed geometry yields the analytical ``Soil-to-Sky'' law for the overhead column height $h_{\mathrm{air}}$ of breathable 0.21-atm $\mathrm{O_2}$ ($\rho_{\mathrm{O_2}} = 0.2793\text{ kg/m}^3$ at $293\text{ K}$) generated solely by detoxifying a greenhouse's floor:
+\begin{equation}
+    h_{\mathrm{air}}(w_{\mathrm{ClO_4^-}}, d_{\mathrm{root}}) = \frac{\rho_{\mathrm{reg}}\, d_{\mathrm{root}}\, w_{\mathrm{ClO_4^-}}\, \left(2 M_{\mathrm{O_2}}/M_{\mathrm{ClO_4^-}}\right)\, \eta_{\mathrm{ext}}}{\rho_{\mathrm{O_2}}(P_{\mathrm{O_2}}, T_{\mathrm{hab}})} \approx 9.85\text{ m} \cdot \left(\frac{w_{\mathrm{ClO_4^-}}}{1\text{ wt\%}}\right)\left(\frac{d_{\mathrm{root}}}{0.30\text{ m}}\right). \label{eq:soil2sky}
+\end{equation}
+At $0.6\text{ wt\%}$ and $d_{\mathrm{root}} = 0.30\text{ m}$ (Fig.~\ref{fig:phase}b), detoxifying a greenhouse floor releases \textbf{$5.91\text{ m}$} of breathable 0.21-atm $\mathrm{O_2}$ directly overhead ($3.94\text{--}9.85\text{ m}$ across Mars's $0.4\text{--}1.0\text{ wt\%}$ range; $82.5\text{ kg O_2}$ or $98.8\text{ CM-days}$ per $50\text{ m}^2$ farm \cite{Wheeler2017}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig4_phase_diagram_soil2sky.pdf}
+    \caption{(a) 2D architectural dominance map across crew size and regolith perchlorate grade (standalone FSP), overlaid with Phoenix and Curiosity SAM measurements. (b) The ``Soil-to-Sky'' Self-Pressurizing Greenhouse Law (Eq.~\ref{eq:soil2sky}).}
+    \label{fig:phase}
+\end{figure}
+
+\subsection{Probabilistic Monte Carlo Robustness and Sensitivity ($N = 10{,}000$)}
+Across 10,000 Monte Carlo realizations varying 12 geochemical and architectural parameters simultaneously (100 crew, 5 yr; Fig.~\ref{fig:mc}a), standalone P2 achieves median ESM \textbf{$11.21\text{ t}$ [90\% CI: $7.73\text{--}18.41\text{ t}$]}, beating optimized MOXIE ($15.93\text{ t}$) in \textbf{$92.9\%$} of trials and Ice+PEM ($14.11\text{ t}$) in \textbf{$84.6\%$} of trials; zero-chlorine P3b achieves median $13.88\text{ t}$ ($73.7\%$ win rate vs.\ MOXIE). Under \texttt{AgDualUse}, P2 ($5.92\text{ t}$ [$4.57\text{--}8.42\text{ t}$]), P3b ($8.19\text{ t}$), and P3a ($9.77\text{ t}$) beat both MOXIE and Ice+PEM in \textbf{$100.0\%$} of trials, whereas direct roasting (P1, $38.53\text{ t}$) wins $0.0\%$. Spearman sensitivity (Fig.~\ref{fig:mc}b) identifies regolith perchlorate grade ($\rho = -0.625$), MOXIE efficiency ($\rho = -0.487$), MVR drying work ($\rho = +0.313$), residual soil moisture ($\rho = +0.265$), and $L/S$ ($\rho = +0.217$) as primary levers, while excavation mechanical work ($\rho = +0.081$) is secondary.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{../figures/fig5_montecarlo_sensitivity.pdf}
+    \caption{(a) 10,000-trial Monte Carlo ESM uncertainty distributions (100 crew, 5 yr) with win probabilities $P(\mathrm{ESM} < \mathrm{ESM_{MOXIE\text{-}O}})$. (b) Global Spearman rank-correlation tornado plot for standalone $\mathrm{ESM_{P2}}/\mathrm{ESM_{MOXIE}}$.}
+    \label{fig:mc}
+\end{figure}
+
+\section{Discussion: Engineering Risks, Full-Atmosphere Synergy, and Roadmap}
+
+\subsection{Chlorine Safety, Supercooling Mitigation, and Full 0.60-Bar Habitat Atmospheres}
+Because Ca-stabilized P2 retains trace $\mathrm{Cl_2/HCl}$ ($6.7\;\mathrm{g/kg\;O_2}$ requiring alkaline polishing and halogen sensors), P2 is ideally targeted toward \textbf{MAV LOX propellant} and bulk dome pressurization, whereas zero-chlorine ambient P3a/P3b (using self-regenerating whole-cell bioreactors) are optimal for direct breathing air and habitat greywater treatment. Terminating EFC at $40\text{ wt\%}$ ($222.3\text{ K}$) for P2 and $22\text{ wt\%}$ ($259\text{ K}$) for P3a/P3b inside seeded scraped-surface heat exchangers prevents low-temperature glass transitions \cite{Toner2014} while crystallizing $>90\%$ of ice above $269\text{ K}$.
+
+For fire-safe shirt-sleeve domes ($0.60\text{ bar}$ total at $293\text{ K}$: $0.21\text{ bar O_2}$ [$\rho = 0.2757\text{ kg/m}^3$] + $0.39\text{ bar N_2/Ar}$ [$\rho = 0.5296\text{ kg/m}^3$]), harvesting inert $\mathrm{N_2/Ar}$ from Mars's $6\text{ mbar}$ air ($\sim 4.5\%\;\mathrm{N_2+Ar}$) via $\mathrm{CO_2}$-freeze cryoseparation costs $\sim 14.5\;\mathrm{MJ_e/kg\;N_2+Ar}$ ($7.68\;\mathrm{MJ_e/m}^3$). Pairing $\mathrm{N_2/Ar}$ cryoseparation with P2 lowers total full-atmosphere pressurization energy from \textbf{$20.09\;\mathrm{MJ_e/m}^3$} (MOXIE Opt.\ + $\mathrm{N_2/Ar}$) to \textbf{$11.48\;\mathrm{MJ_e/m}^3$ ($-42.9\%$ standalone)} and \textbf{$9.62\;\mathrm{MJ_e/m}^3$ ($-52.1\%$ \texttt{AgDualUse}; $-48.4\%$ for P3b)}---demonstrating that once perchlorate cascades solve $\mathrm{O_2}$, inert buffer-gas harvesting becomes the remaining $\sim 70\text{--}80\%$ pressurization bottleneck.
+
+\subsection{Phased Deployment Roadmap}
+\begin{enumerate}
+    \item \textbf{Phase I ($N \le 12$):} Deploy optimized MOXIE (B1b) alongside a $\sim 50\text{ kg}$ equatorial EFC-wash pilot validating 3-phase ice/meridianiite separation, Ca-stabilization, and crop growth.
+    \item \textbf{Phase II ($N = 15\text{--}50$):} Commission dual-use P2 and high-TRL P3a units to remediate $50\text{ m}^2\text{/CM}$ agricultural beds while self-pressurizing overhead domes via Eq.~\ref{eq:soil2sky}.
+    \item \textbf{Phase III ($N \ge 100$):} Scale P2 (MAV LOX + dome expansion) and P3b (zero-chlorine life-support $\mathrm{O_2}$), saving $30\text{--}60\%$ ESM without polar ice dependence.
+\end{enumerate}
+
+\section{Conclusions}
+Martian regolith perchlorates represent Mars's most thermodynamically favorable, globally accessible oxygen reservoir when decoupled from basaltic thermal dilution via Mars-native \textbf{Three-Phase Fractional Eutectic Freeze Concentration}. Removing $97.4\%$ of closed-loop wash water at $\bar{T}_f = 270.6\text{ K}$ while precipitating co-leached sulfates as meridianiite fertilizer cuts brine concentration energy $43\times$, enabling Ca-stabilized exothermic thermolysis (P2; $7.3\text{--}14.4\;\mathrm{MJ_e/kg}$) and zero-chlorine whole-cell bio-electrochemical reduction (P3b; $10.0\text{--}17.7\;\mathrm{MJ_e/kg}$). Beyond $N^* = 15.9$ crew standalone ($N^* = 2\text{--}5$ crew dual-use), cryo-concentrated perchlorate cascades reduce ESM by $30\text{--}60\%$ vs.\ optimized MOXIE ($92.9\text{--}100\%$ Monte Carlo win probability), cut full 0.60-bar dome pressurization energy by $43\text{--}52\%$, and self-pressurize a $5.91\text{ m}$ tall breathable greenhouse directly above every remediated agricultural bed.
+
+\appendix
+\section{Baseline Parameters and Monte Carlo Sampling Distributions}
+\begin{table}[htbp]
+\centering
+\caption{Baseline model parameters and Monte Carlo sampling distributions ($N = 10{,}000$ trials).}
+\label{tab:params}
+\scriptsize
+\begin{tabular}{@{}lclll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Baseline} & \textbf{MC Distribution} & \textbf{Primary Source / Basis} \\
+\midrule
+Regolith perchlorate grade & $w_{\mathrm{ClO_4^-}}$ & 0.60 wt\% & $\mathrm{Tri}(0.35, 0.60, 1.10)\%$ & Phoenix \cite{Hecht2009,Kounaves2014}, SAM \cite{Glavin2013,Sutter2017} \\
+Soluble soil sulfate & $w_{\mathrm{SO_4^{2-}}}$ & 1.30 wt\% & Fixed fractional cut & Phoenix WCL \cite{Kounaves2010} \\
+Incoming regolith temp. & $T_{\mathrm{reg}}$ & 215 K & $\mathrm{U}(195, 245)$ K & Mars mid/eq.\ diurnal mean \\
+Excavation specific energy & $e_{\mathrm{excav}}$ & 5.4 kJ/kg & $\mathrm{Tri}(1.0, 5.4, 14.0)$ kJ/kg & NASA RASSOR/IPEx (1.5 Wh/kg) \\
+Counter-current wash ratio & $L/S$ & 0.40 kg/kg & $\mathrm{U}(0.25, 0.65)$ & 2-stage basalt pore-vol.\ wash \\
+EFC 2nd-law HP efficiency & $\eta_{\mathrm{II}}$ & 0.42 & $\mathrm{U}(0.32, 0.52)$ & Industrial SSHE ($\Delta T_{\mathrm{pinch}} = 14$ K) \\
+Residual wet soil moisture & $w_{\mathrm{res}}$ & 6.0 wt\% & $\mathrm{U}(4.0, 10.0)\%$ & Centrifuge-dewatered sand \\
+MVR drying specific work & $e_{\mathrm{MVR}}$ & 0.45 $\mathrm{MJ_e/kg}$ & $\mathrm{U}(0.30, 0.75)$ & Mechanical vapor recompression \\
+Direct Bio-EC cell voltage & $V_{\mathrm{BioEC}}$ & 0.85 V & $\mathrm{Tri}(0.55, 0.85, 1.30)$ V & $E^\circ_{\mathrm{cell}} = -0.066$ V + overpotentials \\
+Optimized MOXIE energy & $e_{\mathrm{MOXIE}}$ & 12.5 kWh/kg & $\mathrm{Tri}(10.0, 12.5, 18.0)$ & 200$\times$ MAV-scale \cite{Hecht2021,Hoffman2022} \\
+Subsurface ice mining work & $e_{\mathrm{ice}}$ & 3.2 $\mathrm{MJ_e/kg}$ & $\mathrm{Tri}(1.8, 3.2, 6.5)$ & 1--3 m ice extraction \cite{Kleinhenz2017,Starr2020} \\
+Surface power mass penalty & $P_{\mathrm{eq}}$ & 175 $\mathrm{kg/kW_e}$ & $\mathrm{Tri}(130, 175, 350)$ & NASA FSP / Solar BVAD \cite{Ewert2022} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Joshua Wu:} Conceptualization, Methodology, Software, Validation, Formal analysis, Investigation, Writing -- original draft, Writing -- review \& editing, Visualization.
+
+\section*{Declaration of Competing Interest}
+The author declares that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data and Code Availability}
+All thermodynamic verification scripts (\texttt{code/thermodynamics\_verify.py}, \texttt{code/hardening\_analysis.py}), the coupled ESM/Monte Carlo simulation model (\texttt{code/mars\_perchlorate\_model.py}), exported datasets (\texttt{data/}), and vector figure generators (\texttt{code/generate\_figures.py}) are archived openly for full reproducibility.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the author used Google Antigravity (Gemini-based AI coding and research assistant) in order to assist with Python simulation scripting, thermodynamic cross-checking, figure generation, and manuscript language refinement. After using this tool/service, the author reviewed and edited the content as needed and takes full responsibility for the content of the published article.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}

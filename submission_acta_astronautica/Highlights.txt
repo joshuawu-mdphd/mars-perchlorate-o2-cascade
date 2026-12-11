@@ -1,0 +1,5 @@
+- Direct Martian regolith roasting fails: 50.9 MJ_e/kg O2 and 38.0 t ESM at 100 crew.
+- Three-phase EFC freezes 97.4% wash water (43x energy cut) and separates MgSO4.
+- EFC-thermolysis and zero-Cl2 Bio-EC cut O2 energy to 7.3-17.7 MJ_e/kg O2.
+- Standalone P2 beats MOXIE at N* >= 15.9 crew (-30% to -60% ESM; 93-100% MC win).
+- Soil-to-Sky law: washing a 0.30 m crop bed pressurizes a 5.91 m O2 dome overhead.

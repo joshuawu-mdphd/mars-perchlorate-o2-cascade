@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+*.pyc
+manuscript/pdf_preview_pages/

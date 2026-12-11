@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or dataset, please cite it as below."
+title: "The Cryo-Concentrated Perchlorate-to-Oxygen Cascade on Mars: Coupled Thermodynamics, Equivalent System Mass Crossover Regimes, and Dual-Use Agricultural Remediation"
+authors:
+  - family-names: "Wu"
+    given-names: "Joshua"
+    email: "joshua_wu@brown.edu"
+    affiliation: "Brown University"
+version: "2.0.0"
+date-released: "2026-12-10"
+license: "MIT"
+keywords:
+  - Mars ISRU
+  - Perchlorate
+  - Eutectic Freeze Concentration
+  - Oxygen Production
+  - Equivalent System Mass
+  - Chlorite Dismutase
+  - Martian Agriculture

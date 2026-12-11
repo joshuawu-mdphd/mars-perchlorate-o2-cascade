@@ -1,0 +1,511 @@
+{
+  "efc_demo": {
+    "m_w0": 105.23882352941176,
+    "m_wf": 2.73,
+    "m_ice": 102.50882352941176,
+    "T_f_avg": 270.6097999290741,
+    "T_f_min": 222.26999999999998,
+    "Q_freeze_MJ": 34.18669264705882,
+    "W_hp_MJ": 4.928869852998999,
+    "W_aux_MJ": 0.6150529411764706,
+    "COP_eff": 6.166516727645609,
+    "water_removed_frac": 0.974059003051882,
+    "rad_area_m2_per_kgh": 45.72821780217176
+  },
+  "crossovers": {
+    "FSP_Standalone": {
+      "P2_beats_B1b": 15.9,
+      "P2_beats_B2": 8.5,
+      "P3a_beats_B1b": 96.5,
+      "P3a_beats_B2": 212.4,
+      "P3b_beats_B1b": 36.8,
+      "P3b_beats_B2": 26.9
+    },
+    "FSP_AgDualUse": {
+      "P2_beats_B1b": 3.0,
+      "P2_beats_B2": 2.0,
+      "P3a_beats_B1b": 7.0,
+      "P3a_beats_B2": 2.0,
+      "P3b_beats_B1b": 5.0,
+      "P3b_beats_B2": 2.0
+    },
+    "Solar_Standalone": {
+      "P2_beats_B1b": 11.0,
+      "P2_beats_B2": 15.4,
+      "P3a_beats_B1b": 193.0,
+      "P3a_beats_B2": null,
+      "P3b_beats_B1b": 27.4,
+      "P3b_beats_B2": null
+    },
+    "Solar_AgDualUse": {
+      "P2_beats_B1b": 2.0,
+      "P2_beats_B2": 2.0,
+      "P3a_beats_B1b": 3.5,
+      "P3a_beats_B2": 2.0,
+      "P3b_beats_B1b": 2.5,
+      "P3b_beats_B2": 2.0
+    }
+  },
+  "breakdowns": {
+    "S1_Early_6CM_2yr_FSP_Standalone": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 2.291240970081418,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 2.283468115089697,
+        "Soil Moisture Recovery": 7.295224786815834,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 1.4776515924251878,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 1.4776515924251878,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    },
+    "S2_Outpost_20CM_5yr_FSP_Standalone": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 2.291240970081418,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 2.283468115089697,
+        "Soil Moisture Recovery": 7.295224786815834,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 1.4776515924251878,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 1.4776515924251878,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    },
+    "S3_Outpost_20CM_5yr_FSP_AgDualUse": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 0.4685155474199504,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 3.554854949816207,
+        "Soil Moisture Recovery": 0.7295224786815833,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 0.9776515924251877,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 2.4481859595153144,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    },
+    "S4_Colony_100CM_5yr_FSP_Standalone": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 2.291240970081418,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 2.283468115089697,
+        "Soil Moisture Recovery": 7.295224786815834,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 1.4776515924251878,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 1.4776515924251878,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    },
+    "S5_Colony_100CM_5yr_FSP_AgDualUse": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 0.4685155474199504,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 3.554854949816207,
+        "Soil Moisture Recovery": 0.7295224786815833,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 0.9776515924251877,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 2.4481859595153144,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    },
+    "S6_Outpost_20CM_5yr_Solar_Standalone": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 2.291240970081418,
+        "Regolith Warming (net)": 7.3044359292234295,
+        "EFC Freeze-Melt": 6.5299561241531086,
+        "Soil Moisture Recovery": 7.295224786815834,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 7.51905079930886,
+        "EFC Freeze-Melt": 6.220940668699191,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 2.3585609367281397,
+        "Regolith Warming (net)": 7.51905079930886,
+        "EFC Freeze-Melt": 6.220940668699191,
+        "Soil Moisture Recovery": 7.509569020242898,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    },
+    "S7_Colony_100CM_5yr_Solar_AgDualUse": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 0.4685155474199504,
+        "Regolith Warming (net)": 1.0956653893835147,
+        "EFC Freeze-Melt": 6.0299561241531086,
+        "Soil Moisture Recovery": 0.7295224786815833,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 1.1278576198963293,
+        "EFC Freeze-Melt": 5.720940668699191,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 1.1278576198963293,
+        "EFC Freeze-Melt": 5.720940668699191,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    },
+    "S8_Settlement_500CM_5yr_FSP_AgDualUse": {
+      "B1a": {
+        "SOXE + Compression": 100.8
+      },
+      "B1b": {
+        "SOXE + Compression": 45.0
+      },
+      "B2": {
+        "Ice Mining & Melting": 3.6031911196669877,
+        "Water Purification": 0.7318981961823569,
+        "PEM Electrolysis": 23.242781034236703
+      },
+      "P1": {
+        "Excavation": 1.522100597845173,
+        "Kiln Sensible + Moisture": 48.19972551074516,
+        "Gas Scrubbing & Filtration": 1.2
+      },
+      "P2": {
+        "Excavation & Slurry": 0.4685155474199504,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 3.554854949816207,
+        "Soil Moisture Recovery": 0.7295224786815833,
+        "Brine MVR + Thermolysis": 2.523392566323071
+      },
+      "P3a": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 0.9776515924251877,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Half-PEM + PcrAB/Cld": 12.580814966101393
+      },
+      "P3b": {
+        "Excavation & Slurry": 0.482281210411155,
+        "Regolith Warming (net)": 0.0,
+        "EFC Freeze-Melt": 2.4481859595153144,
+        "Soil Moisture Recovery": 0.7509569020242896,
+        "Direct Bio-EC + Cld": 6.344033497261302
+      }
+    }
+  },
+  "mc_stats": {
+    "Standalone": {
+      "B1a": {
+        "median_kg": 31477.98149245839,
+        "p05_kg": 24080.571722014316,
+        "p95_kg": 43324.2051566449,
+        "prob_beat_B1b": 0.0,
+        "prob_beat_B2": 0.0
+      },
+      "B1b": {
+        "median_kg": 15933.465962058186,
+        "p05_kg": 11668.525060110256,
+        "p95_kg": 22836.99736124487,
+        "prob_beat_B1b": 0.0,
+        "prob_beat_B2": 0.1772
+      },
+      "B2": {
+        "median_kg": 14106.721008198796,
+        "p05_kg": 11984.779946171868,
+        "p95_kg": 17469.35662967028,
+        "prob_beat_B1b": 0.8228,
+        "prob_beat_B2": 0.0
+      },
+      "P1": {
+        "median_kg": 38530.187346647115,
+        "p05_kg": 32906.589258031774,
+        "p95_kg": 48109.44496384885,
+        "prob_beat_B1b": 0.0,
+        "prob_beat_B2": 0.0
+      },
+      "P2": {
+        "median_kg": 11207.650073831028,
+        "p05_kg": 7732.247433358783,
+        "p95_kg": 18405.467962700794,
+        "prob_beat_B1b": 0.9293,
+        "prob_beat_B2": 0.846
+      },
+      "P3a": {
+        "median_kg": 15523.96042909525,
+        "p05_kg": 11435.490950449273,
+        "p95_kg": 23959.34702970082,
+        "prob_beat_B1b": 0.5382,
+        "prob_beat_B2": 0.2723
+      },
+      "P3b": {
+        "median_kg": 13880.213556962071,
+        "p05_kg": 10007.515958426951,
+        "p95_kg": 21816.05247613919,
+        "prob_beat_B1b": 0.7372,
+        "prob_beat_B2": 0.5332
+      }
+    },
+    "AgDualUse": {
+      "B1a": {
+        "median_kg": 31477.98149245839,
+        "p05_kg": 24080.571722014316,
+        "p95_kg": 43324.2051566449,
+        "prob_beat_B1b": 0.0,
+        "prob_beat_B2": 0.0
+      },
+      "B1b": {
+        "median_kg": 15933.465962058186,
+        "p05_kg": 11668.525060110256,
+        "p95_kg": 22836.99736124487,
+        "prob_beat_B1b": 0.0,
+        "prob_beat_B2": 0.1772
+      },
+      "B2": {
+        "median_kg": 14106.721008198796,
+        "p05_kg": 11984.779946171868,
+        "p95_kg": 17469.35662967028,
+        "prob_beat_B1b": 0.8228,
+        "prob_beat_B2": 0.0
+      },
+      "P1": {
+        "median_kg": 38530.187346647115,
+        "p05_kg": 32906.589258031774,
+        "p95_kg": 48109.44496384885,
+        "prob_beat_B1b": 0.0,
+        "prob_beat_B2": 0.0
+      },
+      "P2": {
+        "median_kg": 5919.985879084394,
+        "p05_kg": 4572.964877899484,
+        "p95_kg": 8424.079652471693,
+        "prob_beat_B1b": 1.0,
+        "prob_beat_B2": 1.0
+      },
+      "P3a": {
+        "median_kg": 9772.45529148556,
+        "p05_kg": 7958.289396213604,
+        "p95_kg": 13276.888632025813,
+        "prob_beat_B1b": 0.9997,
+        "prob_beat_B2": 0.9995
+      },
+      "P3b": {
+        "median_kg": 8187.291197681809,
+        "p05_kg": 6542.802099126289,
+        "p95_kg": 11194.063053146028,
+        "prob_beat_B1b": 1.0,
+        "prob_beat_B2": 1.0
+      }
+    }
+  },
+  "sensitivity_spearman": {
+    "P2_vs_B1b_Standalone": {
+      "w_clo4": -0.6250349836663499,
+      "T_mars_reg": -0.07743014592630146,
+      "e_excav_MJ_kg": 0.08111850516718505,
+      "ls_ratio": 0.21720904437609043,
+      "eta_hp_II": -0.046806951864069524,
+      "eta_reg_rec": -0.0742661508946615,
+      "w_res_soil": 0.26482997862829977,
+      "mvr_evap_MJ_kg_w": 0.3132200664842007,
+      "V_bioec": -0.0005026232330262323,
+      "e_moxie_opt_kWh": -0.4869163313011633,
+      "e_ice_mining_MJ_kg_w": 0.019861554354615545,
+      "P_eq": 0.08503990485439905
+    },
+    "P2_vs_B1b_AgDualUse": {
+      "w_clo4": -0.5096636699366367,
+      "T_mars_reg": -0.0235940800399408,
+      "e_excav_MJ_kg": 0.024786868195868682,
+      "ls_ratio": 0.4330823207148232,
+      "eta_hp_II": -0.14406560232065604,
+      "eta_reg_rec": -0.03368274859282748,
+      "w_res_soil": 0.06521405700414057,
+      "mvr_evap_MJ_kg_w": 0.16476211106762112,
+      "V_bioec": -0.015083213322832134,
+      "e_moxie_opt_kWh": -0.6062736353667364,
+      "e_ice_mining_MJ_kg_w": 0.01609838586498386,
+      "P_eq": -0.2321810107018101
+    },
+    "P3b_vs_B1b_AgDualUse": {
+      "w_clo4": -0.434976195929762,
+      "T_mars_reg": -0.019365839281658394,
+      "e_excav_MJ_kg": 0.02320674098806741,
+      "ls_ratio": 0.36153263670332636,
+      "eta_hp_II": -0.09691204116912043,
+      "eta_reg_rec": -0.03365228298052283,
+      "w_res_soil": 0.05920045378000453,
+      "mvr_evap_MJ_kg_w": 0.062168531265685306,
+      "V_bioec": 0.22539161346991615,
+      "e_moxie_opt_kWh": -0.6670823473428235,
+      "e_ice_mining_MJ_kg_w": 0.008284646638846465,
+      "P_eq": -0.28253213230132135
+    }
+  }
+}

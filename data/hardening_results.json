@@ -1,0 +1,33 @@
+{
+  "liquidus_fit": {
+    "r2": 0.9999214634251621,
+    "rmse_K": 0.21983223696514337,
+    "max_err_K": 0.41208000000003153
+  },
+  "sulfate_fractional_efc": {
+    "m_mgso4_leached_kg": 3.961383466583385,
+    "w_mgso4_init_pct": 3.4791281696888854,
+    "m_meridianiite_ppt_kg": 9.644364375890069,
+    "m_h2o_in_merid_kg": 5.999891586633355,
+    "e_sulf_sep_ag_MJ": 0.35,
+    "e_sulf_sep_standalone_MJ": 0.8549926820977515
+  },
+  "cld_kinetics": {
+    "cld_g_per_kg_o2_cellfree": 51.47251845473617,
+    "cld_cellfree_100cm_5yr_t": 9.026511977655044,
+    "active_cld_g_at_2p5kgh": 0.8102155682689953,
+    "bioreactor_vol_m3_range": [
+      0.6944444444444444,
+      2.5
+    ]
+  },
+  "full_atmosphere_0p6bar": {
+    "E_m3_moxie_opt": 20.086310168771853,
+    "E_m3_P2_st": 11.476029458336273,
+    "E_m3_P2_ag": 9.615017777406392,
+    "E_m3_P3b_ag": 10.370450667146818,
+    "sav_P2_st_pct": 42.86641318434865,
+    "sav_P2_ag_pct": 52.13148808010124,
+    "sav_P3b_ag_pct": 48.37055397426981
+  }
+}
